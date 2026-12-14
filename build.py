@@ -1,0 +1,129 @@
+"""Builds the static OpenCode '26 dashboard (site/index.html).
+Runs in GitHub Actions every 15 minutes; reads PRs with the gh CLI and drafts from drafts.json.
+"""
+import json, re, subprocess, html, pathlib, datetime
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+
+USER, ORG, SINCE = "iampranshusethi", "opencodeiiita", "2026-12-13"
+HERE = pathlib.Path(__file__).parent
+
+
+def gh(*args):
+    r = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=90)
+    return json.loads(r.stdout) if r.stdout.strip() else None
+
+
+def pr_rows():
+    found = gh("search", "prs", "--author", USER, "--owner", ORG, "--created", f">={SINCE}",
+               "--limit", "200", "--json", "repository,number,url") or []
+    rows = []
+    for p in found:
+        repo, num = p["repository"]["name"], p["number"]
+        d = gh("pr", "view", str(num), "-R", f"{ORG}/{repo}", "--json",
+               "title,body,state,mergedAt,comments,createdAt") or {}
+        bot = [c["body"] for c in d.get("comments", []) if c["author"]["login"] == "OpenCode26Bot"]
+        issue = re.search(r"Issue\W*:\W*#\s*(\d+)", d.get("body") or "", re.I)
+        # bot check = the bot's latest verdict on the template
+        verdicts = [b for b in bot if "mentor will review" in b or "does not follow" in b]
+        if not verdicts:
+            check = ("wait", "Waiting for bot")
+        elif "does not follow" in verdicts[-1]:
+            check = ("bad", "Template issue")
+        else:
+            check = ("ok", "Passed")
+        earned = None
+        for b in bot:
+            m = re.search(r"earned \*\*(\d+) points?\*\*", b)
+            if m:
+                earned = int(m.group(1))
+        if earned is not None:
+            pts = ("ok", f"{earned} pts awarded")
+        elif d.get("state") == "MERGED":
+            pts = ("wait", "Merged, points pending")
+        elif d.get("state") == "CLOSED":
+            pts = ("bad", "Closed, no points")
+        else:
+            pts = ("wait", "In review")
+        worth = None
+        if issue:
+            iss = gh("issue", "view", issue.group(1), "-R", f"{ORG}/{repo}", "--json", "labels") or {}
+            for lab in iss.get("labels", []):
+                m = re.match(r"points?\W*(\d+)", lab["name"], re.I)
+                if m:
+                    worth = int(m.group(1))
+        if earned is not None:
+            worth = earned
+        rows.append({"repo": repo, "issue": issue.group(1) if issue else "?", "num": num, "url": p["url"],
+                     "title": d.get("title", ""), "created": d.get("createdAt", ""), "check": check, "pts": pts,
+                     "earned": earned or 0, "worth": worth,
+                     "pending": earned is None and d.get("state") != "CLOSED"})
+    rows.sort(key=lambda r: r["created"])
+    return rows
+
+
+def esc(s):
+    return html.escape(str(s))
+
+
+def render():
+    rows = pr_rows()
+    drafts = json.loads((HERE / "drafts.json").read_text(encoding="utf-8"))
+    earned = sum(r["earned"] for r in rows)
+    passed = sum(r["check"][0] == "ok" for r in rows)
+    in_review = sum(r["pts"][1] == "In review" for r in rows)
+    draft_pts = sum(d["pts"] for d in drafts)
+    pending_pts = sum(r["worth"] or 0 for r in rows if r["pending"])
+    now = datetime.datetime.now(IST).strftime("%d %b, %H:%M IST")
+    pr_html = "\n".join(
+        f"<tr><td>{esc(r['repo'])} <span class=m>#{esc(r['issue'])}</span></td>"
+        f"<td class=n>{r['worth'] if r['worth'] is not None else '?'}</td>"
+        f"<td><a href='{esc(r['url'])}' target=_blank>PR #{r['num']}</a></td>"
+        f"<td><span class='b {r['check'][0]}'>{esc(r['check'][1])}</span></td>"
+        f"<td><span class='b {r['pts'][0]}'>{esc(r['pts'][1])}</span></td></tr>" for r in rows) or \
+        "<tr><td colspan=5 class=m>No PRs yet</td></tr>"
+    dr_html = "\n".join(
+        f"<tr><td>{esc(d['item'])}</td><td class=n>{d['pts']}</td><td>{esc(d['what'])}</td>"
+        f"<td class=m>{esc(d['status'])}</td></tr>" for d in drafts)
+    return f"""<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv=refresh content=300>
+<title>My OpenCode '26</title><style>
+body{{font:15px/1.5 system-ui,Segoe UI,sans-serif;max-width:960px;margin:32px auto;padding:0 16px;color:#1d1d1f;background:#fafafa}}
+h1{{font-size:26px;margin:0}} h2{{font-size:18px;margin:32px 0 8px}}
+.sum{{color:#555;margin:6px 0 0}} .sum b{{color:#1d1d1f}}
+table{{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e5e5e5;border-radius:8px;overflow:hidden}}
+th,td{{text-align:left;padding:9px 12px;border-bottom:1px solid #eee}} th{{font-size:12px;color:#777;font-weight:600;background:#f5f5f5}}
+tr:last-child td{{border-bottom:0}} a{{color:#0969da;text-decoration:none}} a:hover{{text-decoration:underline}}
+.m{{color:#888}} .n{{text-align:right;font-variant-numeric:tabular-nums}}
+.b{{display:inline-block;padding:1px 9px;border-radius:99px;font-size:13px;white-space:nowrap}}
+.ok{{background:#dafbe1;color:#116329}} .wait{{background:#fff3c4;color:#7a5a00}} .bad{{background:#ffe0e0;color:#a40e26}}
+.top{{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}}
+.top a{{font-size:13px}}
+.cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0 4px}}
+.card{{background:#fff;border:1px solid #e5e5e5;border-radius:8px;padding:14px 16px}}
+.cl{{font-size:13px;color:#777}} .cv{{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums}}
+@media (prefers-color-scheme:dark){{.card{{background:#1b1b1b;border-color:#333}} .cl{{color:#aaa}}}}
+@media (prefers-color-scheme:dark){{body{{background:#111;color:#eee}} table{{background:#1b1b1b;border-color:#333}}
+th{{background:#222;color:#aaa}} td{{border-color:#2a2a2a}} .sum b{{color:#fff}} a{{color:#58a6ff}}
+.ok{{background:#12361f;color:#7ee2a0}} .wait{{background:#3a3110;color:#f2d16b}} .bad{{background:#3d1418;color:#ff9aa4}}}}
+</style></head><body>
+<div class=top><h1>My OpenCode '26</h1><span class=m>Updated {now} · refreshes every 15 min</span></div>
+<div class=cards>
+<div class=card><div class=cl>Pts approved</div><div class=cv>{earned}</div></div>
+<div class=card><div class=cl>Pts pending approval</div><div class=cv>{pending_pts}</div></div>
+</div>
+<p class=sum><b>{len(rows)}</b> PRs opened · <b>{passed}</b> passed the bot check · <b>{in_review}</b> in review · <b>{draft_pts}</b> pts in drafts</p>
+<h2>My PRs</h2>
+<table><tr><th>Repo / issue</th><th class=n>Pts</th><th>My contribution</th><th>Bot check</th><th>Points</th></tr>
+{pr_html}</table>
+<h2>Drafted, not opened yet</h2>
+<table><tr><th>Issue</th><th class=n>Pts</th><th>What</th><th>Status</th></tr>
+{dr_html}</table>
+</body></html>"""
+
+
+
+if __name__ == "__main__":
+    out = HERE / "site"
+    out.mkdir(exist_ok=True)
+    (out / "index.html").write_text(render(), encoding="utf-8")
+    print("wrote", out / "index.html")
