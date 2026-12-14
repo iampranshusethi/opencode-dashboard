@@ -77,7 +77,7 @@ def render():
     pr_html = "\n".join(
         f"<tr><td>{esc(r['repo'])} <span class=m>#{esc(r['issue'])}</span></td>"
         f"<td class=n>{r['worth'] if r['worth'] is not None else '?'}</td>"
-        f"<td><a href='{esc(r['url'])}' target=_blank>PR #{r['num']}</a></td>"
+        f"<td><a href='{esc(r['url'])}' target=_blank>#{r['num']}</a></td>"
         f"<td><span class='b {r['check'][0]}'>{esc(r['check'][1])}</span></td>"
         f"<td><span class='b {r['pts'][0]}'>{esc(r['pts'][1])}</span></td></tr>" for r in rows) or \
         "<tr><td colspan=5 class=m>No PRs yet</td></tr>"
@@ -98,6 +98,9 @@ tr:last-child td{{border-bottom:0}} a{{color:#0969da;text-decoration:none}} a:ho
 .ok{{background:#dafbe1;color:#116329}} .wait{{background:#fff3c4;color:#7a5a00}} .bad{{background:#ffe0e0;color:#a40e26}}
 .top{{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}}
 .top a{{font-size:13px}}
+.tw{{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px}}
+@media (max-width:600px){{body{{margin:16px auto;padding:0 10px;font-size:14px}} th,td{{padding:7px 6px}} th{{font-size:11px}}
+.b{{font-size:11.5px;padding:1px 7px}} .cv{{font-size:26px}} .card{{padding:10px 12px}} h1{{font-size:22px}}}}
 .cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0 4px}}
 .card{{background:#fff;border:1px solid #e5e5e5;border-radius:8px;padding:14px 16px}}
 .cl{{font-size:13px;color:#777}} .cv{{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums}}
@@ -113,11 +116,11 @@ th{{background:#222;color:#aaa}} td{{border-color:#2a2a2a}} .sum b{{color:#fff}}
 </div>
 <p class=sum><b>{len(rows)}</b> PRs opened · <b>{passed}</b> passed the bot check · <b>{in_review}</b> in review · <b>{draft_pts}</b> pts in drafts</p>
 <h2>My PRs</h2>
-<table><tr><th>Repo / issue</th><th class=n>Pts</th><th>My contribution</th><th>Bot check</th><th>Points</th></tr>
-{pr_html}</table>
+<div class=tw><table><tr><th>Repo / issue</th><th class=n>Pts</th><th>PR</th><th>Bot</th><th>Points</th></tr>
+{pr_html}</table></div>
 <h2>Drafted, not opened yet</h2>
-<table><tr><th>Issue</th><th class=n>Pts</th><th>What</th><th>Status</th></tr>
-{dr_html}</table>
+<div class=tw><table><tr><th>Issue</th><th class=n>Pts</th><th>What</th><th>Status</th></tr>
+{dr_html}</table></div>
 </body></html>"""
 
 
