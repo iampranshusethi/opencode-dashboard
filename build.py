@@ -146,11 +146,18 @@ fetch("https://api.github.com/search/issues?per_page=100&q=" + encodeURIComponen
         const iss = await (await fetch(it.repository_url + "/issues/" + issue)).json();
         for (const l of iss.labels || []) {{ const p = /points?\\W*(\\d+)/i.exec(l.name); if (p) worth = +p[1]; }}
       }} catch (e) {{}}
+      // Same rule as the build: the bot's latest verdict on the PR template.
+      let check = ["wait", "Waiting for bot"];
+      try {{
+        const cs = await (await fetch(it.comments_url)).json();
+        const v = cs.filter(c => c.user.login === "OpenCode26Bot" && /mentor will review|does not follow/.test(c.body)).pop();
+        if (v) check = v.body.includes("does not follow") ? ["bad", "Template issue"] : ["ok", "Passed"];
+      }} catch (e) {{}}
       ROWS.push({{k, worth, earned: 0}});
       const tr = document.createElement("tr");
       tr.dataset.k = k;
       tr.innerHTML = "<td>" + repo + " <span class=m>#" + issue + "</span></td><td class=n>" + (worth ?? "?") +
-        "</td><td><a target=_blank></a></td><td><span class='b wait'>New, not checked yet</span></td><td><span class='b pt wait'></span></td>";
+        "</td><td><a target=_blank></a></td><td><span class='b " + check[0] + "'>" + check[1] + "</span></td><td><span class='b pt wait'></span></td>";
       const a = tr.querySelector("a"); a.href = it.html_url; a.textContent = "#" + it.number;
       table.rows[0].after(tr);
     }}));
