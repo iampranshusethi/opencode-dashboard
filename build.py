@@ -36,6 +36,12 @@ def pr_rows():
             m = re.search(r"earned \*\*(\d+) points?\*\*", b)
             if m:
                 earned = int(m.group(1))
+        # A mentor's placement comment ("2nd Place (20 Points)") overrides the bot's label value.
+        for c in d.get("comments", []):
+            if c["author"]["login"] != "OpenCode26Bot":
+                m = re.search(r"Place \((\d+) Points?\)", c["body"])
+                if m:
+                    earned = int(m.group(1))
         if earned is not None:
             pts = ("ok", f"{earned} pts awarded")
         elif d.get("state") == "MERGED":
