@@ -120,7 +120,7 @@ th{{background:#222;color:#aaa}} td{{border-color:#2a2a2a}} .sum b{{color:#fff}}
 <div class=card><div class=cl>Pts approved</div><div class=cv id=ca>{earned}</div></div>
 <div class=card><div class=cl>Pts pending approval</div><div class=cv id=cp>{pending_pts}</div></div>
 </div>
-<p class=sum><b>{len(rows)}</b> PRs opened · <b>{passed}</b> passed the bot check · <b id=cr>{in_review}</b> in review · <b>{draft_pts}</b> pts in drafts</p>
+<p class=sum><b id=cn>{len(rows)}</b> PRs opened · <b>{passed}</b> passed the bot check · <b id=cr>{in_review}</b> in review · <b>{draft_pts}</b> pts in drafts</p>
 <h2>My PRs</h2>
 <div class=tw><table><tr><th>Repo / issue</th><th class=n>Pts</th><th>PR</th><th>Bot</th><th>Points</th></tr>
 {pr_html}</table></div>
@@ -132,9 +132,29 @@ const ROWS = {json.dumps([{"k": f"{r['repo']}#{r['num']}", "worth": r["worth"], 
 const Q = "author:{USER} org:{ORG} type:pr created:>={SINCE}";
 fetch("https://api.github.com/search/issues?per_page=100&q=" + encodeURIComponent(Q))
   .then(r => {{ if (!r.ok) throw new Error(r.status); return r.json(); }})
-  .then(d => {{
+  .then(async d => {{
     const live = {{}};
     for (const it of d.items) live[it.repository_url.split("/").pop() + "#" + it.number] = it;
+    // PRs opened since the last build: add a row and read the issue's points label.
+    const known = new Set(ROWS.map(r => r.k)), table = document.querySelector(".tw table");
+    const fresh = d.items.filter(it => !known.has(it.repository_url.split("/").pop() + "#" + it.number));
+    await Promise.all(fresh.map(async it => {{
+      const repo = it.repository_url.split("/").pop(), k = repo + "#" + it.number;
+      const m = (it.body || "").match(/Issue\\s*:\\s*#(\\d+)/i), issue = m ? m[1] : "?";
+      let worth = null;
+      if (m) try {{
+        const iss = await (await fetch(it.repository_url + "/issues/" + issue)).json();
+        for (const l of iss.labels || []) {{ const p = /points?\\W*(\\d+)/i.exec(l.name); if (p) worth = +p[1]; }}
+      }} catch (e) {{}}
+      ROWS.push({{k, worth, earned: 0}});
+      const tr = document.createElement("tr");
+      tr.dataset.k = k;
+      tr.innerHTML = "<td>" + repo + " <span class=m>#" + issue + "</span></td><td class=n>" + (worth ?? "?") +
+        "</td><td><a target=_blank></a></td><td><span class='b wait'>New, not checked yet</span></td><td><span class='b pt wait'></span></td>";
+      const a = tr.querySelector("a"); a.href = it.html_url; a.textContent = "#" + it.number;
+      table.rows[0].after(tr);
+    }}));
+    document.getElementById("cn").textContent = d.items.length;
     let approved = 0, pending = 0, review = 0;
     for (const row of ROWS) {{
       const it = live[row.k], tr = document.querySelector('tr[data-k="' + row.k + '"]');
