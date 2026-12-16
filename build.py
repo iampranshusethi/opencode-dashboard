@@ -75,11 +75,11 @@ def render():
     pending_pts = sum(r["worth"] or 0 for r in rows if r["pending"])
     now = datetime.datetime.now(IST).strftime("%d %b, %H:%M IST")
     pr_html = "\n".join(
-        f"<tr><td>{esc(r['repo'])} <span class=m>#{esc(r['issue'])}</span></td>"
+        f"<tr data-k='{esc(r['repo'])}#{r['num']}'><td>{esc(r['repo'])} <span class=m>#{esc(r['issue'])}</span></td>"
         f"<td class=n>{r['worth'] if r['worth'] is not None else '?'}</td>"
         f"<td><a href='{esc(r['url'])}' target=_blank>#{r['num']}</a></td>"
         f"<td><span class='b {r['check'][0]}'>{esc(r['check'][1])}</span></td>"
-        f"<td><span class='b {r['pts'][0]}'>{esc(r['pts'][1])}</span></td></tr>" for r in rows) or \
+        f"<td><span class='b pt {r['pts'][0]}'>{esc(r['pts'][1])}</span></td></tr>" for r in rows) or \
         "<tr><td colspan=5 class=m>No PRs yet</td></tr>"
     dr_html = "\n".join(
         f"<tr><td>{esc(d['item'])}</td><td class=n>{d['pts']}</td><td>{esc(d['what'])}</td>"
@@ -109,18 +109,47 @@ tr:last-child td{{border-bottom:0}} a{{color:#0969da;text-decoration:none}} a:ho
 th{{background:#222;color:#aaa}} td{{border-color:#2a2a2a}} .sum b{{color:#fff}} a{{color:#58a6ff}}
 .ok{{background:#12361f;color:#7ee2a0}} .wait{{background:#3a3110;color:#f2d16b}} .bad{{background:#3d1418;color:#ff9aa4}}}}
 </style></head><body>
-<div class=top><h1>My OpenCode '26</h1><span class=m>Updated {now} · refreshes every 15 min</span></div>
+<div class=top><h1>My OpenCode '26</h1><span class=m id=upd>Built {now} · checking GitHub live…</span></div>
 <div class=cards>
-<div class=card><div class=cl>Pts approved</div><div class=cv>{earned}</div></div>
-<div class=card><div class=cl>Pts pending approval</div><div class=cv>{pending_pts}</div></div>
+<div class=card><div class=cl>Pts approved</div><div class=cv id=ca>{earned}</div></div>
+<div class=card><div class=cl>Pts pending approval</div><div class=cv id=cp>{pending_pts}</div></div>
 </div>
-<p class=sum><b>{len(rows)}</b> PRs opened · <b>{passed}</b> passed the bot check · <b>{in_review}</b> in review · <b>{draft_pts}</b> pts in drafts</p>
+<p class=sum><b>{len(rows)}</b> PRs opened · <b>{passed}</b> passed the bot check · <b id=cr>{in_review}</b> in review · <b>{draft_pts}</b> pts in drafts</p>
 <h2>My PRs</h2>
 <div class=tw><table><tr><th>Repo / issue</th><th class=n>Pts</th><th>PR</th><th>Bot</th><th>Points</th></tr>
 {pr_html}</table></div>
 <h2>Drafted, not opened yet</h2>
 <div class=tw><table><tr><th>Issue</th><th class=n>Pts</th><th>What</th><th>Status</th></tr>
 {dr_html}</table></div>
+<script>
+const ROWS = {json.dumps([{"k": f"{r['repo']}#{r['num']}", "worth": r["worth"], "earned": r["earned"]} for r in rows])};
+const Q = "author:{USER} org:{ORG} type:pr created:>={SINCE}";
+fetch("https://api.github.com/search/issues?per_page=100&q=" + encodeURIComponent(Q))
+  .then(r => {{ if (!r.ok) throw new Error(r.status); return r.json(); }})
+  .then(d => {{
+    const live = {{}};
+    for (const it of d.items) live[it.repository_url.split("/").pop() + "#" + it.number] = it;
+    let approved = 0, pending = 0, review = 0;
+    for (const row of ROWS) {{
+      const it = live[row.k], tr = document.querySelector('tr[data-k="' + row.k + '"]');
+      if (!it || !tr) continue;
+      const cell = tr.querySelector(".pt"), w = row.worth || 0;
+      let cls = "wait", txt = "In review";
+      if (it.pull_request && it.pull_request.merged_at) {{
+        const pts = row.earned || w; approved += pts; cls = "ok";
+        txt = row.earned ? pts + " pts awarded" : "Merged · +" + pts + " pts";
+      }} else if (it.state === "closed") {{ cls = "bad"; txt = "Closed, no points"; }}
+      else {{ pending += w; review += 1; }}
+      cell.className = "b pt " + cls; cell.textContent = txt;
+    }}
+    document.getElementById("ca").textContent = approved;
+    document.getElementById("cp").textContent = pending;
+    document.getElementById("cr").textContent = review;
+    const t = new Date().toLocaleTimeString("en-IN", {{hour: "2-digit", minute: "2-digit"}});
+    document.getElementById("upd").textContent = "Live from GitHub at " + t + " · reload to refresh";
+  }})
+  .catch(() => {{ document.getElementById("upd").textContent = "Built {now} · live check unavailable (GitHub rate limit), showing last build"; }});
+</script>
 </body></html>"""
 
 

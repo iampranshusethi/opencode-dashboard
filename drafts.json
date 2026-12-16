@@ -1,9 +1,38 @@
 [
- {"item": "DisasterLens #41", "pts": 30, "what": "Explore the flood dataset", "status": "Claude working on it (sample downloading)"},
- {"item": "PuppetMon #54 follow-up", "pts": 0, "what": "Ping @Coldy in issues-discussion with your GitHub ID", "status": "Needs you (text in temp/puppetmon54_cheatsheet.md)"},
- {"item": "TheLastHand #2", "pts": 10, "what": "Build report", "status": "Starts after TheLastHand #1 merges"},
- {"item": "Abekus.ai-Mastery #1", "pts": 10, "what": "Register on Abekus.ai (+~30 pts/day quizzes)", "status": "Needs you: sign up with your geekhaven email"},
- {"item": "Shakkei #4", "pts": 10, "what": "Unity setup + playtest screenshots", "status": "Needs Unity 6.7 (same install as Elsewhere #24)"},
- {"item": "The-Elsewhere-Project #24", "pts": 10, "what": "Unity setup + screenshot", "status": "Needs Unity 6.7 + your Unity account sign-in"},
- {"item": "save_it #56", "pts": 20, "what": "App testing report + recording", "status": "Skipped for now"}
+ {
+  "item": "DisasterLens #41",
+  "pts": 30,
+  "what": "Explore the flood dataset",
+  "status": "Paused; dataset sample downloaded"
+ },
+ {
+  "item": "TheLastHand #2",
+  "pts": 10,
+  "what": "Build report",
+  "status": "Ready: TheLastHand #1 is merged (game dev, your call)"
+ },
+ {
+  "item": "Abekus.ai-Mastery #1",
+  "pts": 10,
+  "what": "Register on Abekus.ai (+~30 pts/day quizzes)",
+  "status": "Needs you: sign up with your geekhaven email"
+ },
+ {
+  "item": "Shakkei #4",
+  "pts": 10,
+  "what": "Unity setup + playtest screenshots",
+  "status": "Needs Unity 6.7 (same install as Elsewhere #24)"
+ },
+ {
+  "item": "The-Elsewhere-Project #24",
+  "pts": 10,
+  "what": "Unity setup + screenshot",
+  "status": "Needs Unity 6.7 + your Unity account sign-in"
+ },
+ {
+  "item": "save_it #56",
+  "pts": 20,
+  "what": "App testing report + recording",
+  "status": "Skipped for now"
+ }
 ]

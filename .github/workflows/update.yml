@@ -2,26 +2,21 @@ name: Update dashboard
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # every 15 minutes (GitHub may delay scheduled runs a little)
-  workflow_dispatch:          # "Run workflow" button for an instant refresh
+    - cron: "*/15 * * * *"   # best-effort: GitHub may delay or skip runs on quiet repos
+  workflow_dispatch:          # "Run workflow" button for an instant rebuild
   push:
     branches: [main]
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write             # push the built page to the gh-pages branch
 
 concurrency:
-  group: pages
+  group: dashboard
   cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -31,12 +26,18 @@ jobs:
 
       - name: Build page from GitHub data
         env:
-          GH_TOKEN: ${{ github.token }}   # read-only access to public PRs
+          GH_TOKEN: ${{ github.token }}
         run: python build.py
 
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-
-      - id: deploy
-        uses: actions/deploy-pages@v4
+      # Publish by committing to gh-pages (GitHub Pages serves that branch).
+      # Avoids the artifact-based deploy, which failed intermittently here.
+      - name: Publish to gh-pages
+        run: |
+          cd site
+          touch .nojekyll
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Dashboard build $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
