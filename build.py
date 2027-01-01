@@ -4,7 +4,8 @@ Runs in GitHub Actions every 15 minutes; reads PRs with the gh CLI and drafts fr
 import json, re, subprocess, html, pathlib, datetime
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 
-USER, ORG, SINCE = "iampranshusethi", "opencodeiiita", "2026-12-13"
+# January points count PRs from 28 December. Earlier PRs are frozen in archive.json.
+USER, ORG, SINCE = "iampranshusethi", "opencodeiiita", "2026-12-28"
 HERE = pathlib.Path(__file__).parent
 
 
@@ -71,6 +72,15 @@ def esc(s):
     return html.escape(str(s))
 
 
+def table_rows(rows):
+    return "\n".join(
+        f"<tr data-k='{esc(r['repo'])}#{r['num']}'><td>{esc(r['repo'])} <span class=m>#{esc(r['issue'])}</span></td>"
+        f"<td class=n>{r['worth'] if r['worth'] is not None else '?'}</td>"
+        f"<td><a href='{esc(r['url'])}' target=_blank>#{r['num']}</a></td>"
+        f"<td><span class='b {r['check'][0]}'>{esc(r['check'][1])}</span></td>"
+        f"<td><span class='b pt {r['pts'][0]}'>{esc(r['pts'][1])}</span></td></tr>" for r in rows)
+
+
 def render():
     rows = pr_rows()
     drafts = json.loads((HERE / "drafts.json").read_text(encoding="utf-8"))
@@ -80,16 +90,13 @@ def render():
     draft_pts = sum(d["pts"] for d in drafts)
     pending_pts = sum(r["worth"] or 0 for r in rows if r["pending"])
     now = datetime.datetime.now(IST).strftime("%d %b, %H:%M IST")
-    pr_html = "\n".join(
-        f"<tr data-k='{esc(r['repo'])}#{r['num']}'><td>{esc(r['repo'])} <span class=m>#{esc(r['issue'])}</span></td>"
-        f"<td class=n>{r['worth'] if r['worth'] is not None else '?'}</td>"
-        f"<td><a href='{esc(r['url'])}' target=_blank>#{r['num']}</a></td>"
-        f"<td><span class='b {r['check'][0]}'>{esc(r['check'][1])}</span></td>"
-        f"<td><span class='b pt {r['pts'][0]}'>{esc(r['pts'][1])}</span></td></tr>" for r in rows) or \
-        "<tr><td colspan=5 class=m>No PRs yet</td></tr>"
+    pr_html = table_rows(rows) or "<tr class=none><td colspan=5 class=m>No January PRs yet</td></tr>"
+    old = json.loads((HERE / "archive.json").read_text(encoding="utf-8"))
+    old_pts = sum(r["earned"] for r in old["prs"])
     dr_html = "\n".join(
         f"<tr><td>{esc(d['item'])}</td><td class=n>{d['pts']}</td><td>{esc(d['what'])}</td>"
-        f"<td class=m>{esc(d['status'])}</td></tr>" for d in drafts)
+        f"<td class=m>{esc(d['status'])}</td></tr>" for d in drafts) or \
+        "<tr><td colspan=4 class=m>Nothing drafted</td></tr>"
     return f"""<!doctype html><html lang=en><head><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv=refresh content=300>
 <title>My OpenCode '26</title><style>
@@ -104,6 +111,7 @@ tr:last-child td{{border-bottom:0}} a{{color:#0969da;text-decoration:none}} a:ho
 .ok{{background:#dafbe1;color:#116329}} .wait{{background:#fff3c4;color:#7a5a00}} .bad{{background:#ffe0e0;color:#a40e26}}
 .top{{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}}
 .top a{{font-size:13px}}
+details{{margin:32px 0}} summary{{font-size:18px;font-weight:600;cursor:pointer}} details .sum{{margin:8px 0}}
 .tw{{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px}}
 @media (max-width:600px){{body{{margin:16px auto;padding:0 10px;font-size:14px}} th,td{{padding:7px 6px}} th{{font-size:11px}}
 .b{{font-size:11.5px;padding:1px 7px}} .cv{{font-size:26px}} .card{{padding:10px 12px}} h1{{font-size:22px}}}}
@@ -117,16 +125,20 @@ th{{background:#222;color:#aaa}} td{{border-color:#2a2a2a}} .sum b{{color:#fff}}
 </style></head><body>
 <div class=top><h1>My OpenCode '26</h1><span class=m id=upd>Built {now} · checking GitHub live…</span></div>
 <div class=cards>
-<div class=card><div class=cl>Pts approved</div><div class=cv id=ca>{earned}</div></div>
-<div class=card><div class=cl>Pts pending approval</div><div class=cv id=cp>{pending_pts}</div></div>
+<div class=card><div class=cl>January pts approved</div><div class=cv id=ca>{earned}</div></div>
+<div class=card><div class=cl>January pts pending</div><div class=cv id=cp>{pending_pts}</div></div>
 </div>
 <p class=sum><b id=cn>{len(rows)}</b> PRs opened · <b>{passed}</b> passed the bot check · <b id=cr>{in_review}</b> in review · <b>{draft_pts}</b> pts in drafts</p>
-<h2>My PRs</h2>
+<h2>January PRs</h2>
 <div class=tw><table><tr><th>Repo / issue</th><th class=n>Pts</th><th>PR</th><th>Bot</th><th>Points</th></tr>
 {pr_html}</table></div>
 <h2>Drafted, not opened yet</h2>
 <div class=tw><table><tr><th>Issue</th><th class=n>Pts</th><th>What</th><th>Status</th></tr>
 {dr_html}</table></div>
+<details><summary>{esc(old["name"])} archive</summary>
+<p class=sum>Final score <b>{old["score"]:,}</b>, {esc(old["rank"])} · {len(old["prs"])} PRs, <b>{old_pts}</b> pts from PRs</p>
+<div class=tw><table><tr><th>Repo / issue</th><th class=n>Pts</th><th>PR</th><th>Bot</th><th>Points</th></tr>
+{table_rows(old["prs"])}</table></div></details>
 <script>
 const ROWS = {json.dumps([{"k": f"{r['repo']}#{r['num']}", "worth": r["worth"], "earned": r["earned"]} for r in rows])};
 const Q = "author:{USER} org:{ORG} type:pr created:>={SINCE}";
@@ -159,6 +171,7 @@ fetch("https://api.github.com/search/issues?per_page=100&q=" + encodeURIComponen
       tr.innerHTML = "<td>" + repo + " <span class=m>#" + issue + "</span></td><td class=n>" + (worth ?? "?") +
         "</td><td><a target=_blank></a></td><td><span class='b " + check[0] + "'>" + check[1] + "</span></td><td><span class='b pt wait'></span></td>";
       const a = tr.querySelector("a"); a.href = it.html_url; a.textContent = "#" + it.number;
+      table.querySelector(".none")?.remove();
       table.rows[0].after(tr);
     }}));
     document.getElementById("cn").textContent = d.items.length;

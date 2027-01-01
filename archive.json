@@ -1,0 +1,711 @@
+{
+ "name": "December",
+ "score": 1559,
+ "rank": "9th of 894 on the official leaderboard",
+ "prs": [
+  {
+   "repo": "Shakkei",
+   "issue": "1",
+   "num": 41,
+   "url": "https://github.com/opencodeiiita/Shakkei/pull/41",
+   "worth": 10,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "10 pts awarded"
+   ],
+   "earned": 10
+  },
+  {
+   "repo": "save_it",
+   "issue": "2",
+   "num": 59,
+   "url": "https://github.com/opencodeiiita/save_it/pull/59",
+   "worth": 10,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "10 pts awarded"
+   ],
+   "earned": 10
+  },
+  {
+   "repo": "CampusQuest",
+   "issue": "1",
+   "num": 103,
+   "url": "https://github.com/opencodeiiita/CampusQuest/pull/103",
+   "worth": 10,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "10 pts awarded"
+   ],
+   "earned": 10
+  },
+  {
+   "repo": "wiiwooh",
+   "issue": "1",
+   "num": 51,
+   "url": "https://github.com/opencodeiiita/wiiwooh/pull/51",
+   "worth": 10,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "10 pts awarded"
+   ],
+   "earned": 10
+  },
+  {
+   "repo": "TripMate",
+   "issue": "2",
+   "num": 70,
+   "url": "https://github.com/opencodeiiita/TripMate/pull/70",
+   "worth": 10,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "10 pts awarded"
+   ],
+   "earned": 10
+  },
+  {
+   "repo": "TrustBid",
+   "issue": "2",
+   "num": 61,
+   "url": "https://github.com/opencodeiiita/TrustBid/pull/61",
+   "worth": 10,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "10 pts awarded"
+   ],
+   "earned": 10
+  },
+  {
+   "repo": "Stupefy",
+   "issue": "1",
+   "num": 59,
+   "url": "https://github.com/opencodeiiita/Stupefy/pull/59",
+   "worth": 10,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "10 pts awarded"
+   ],
+   "earned": 10
+  },
+  {
+   "repo": "The-Elsewhere-Project",
+   "issue": "1",
+   "num": 22,
+   "url": "https://github.com/opencodeiiita/The-Elsewhere-Project/pull/22",
+   "worth": 10,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "10 pts awarded"
+   ],
+   "earned": 10
+  },
+  {
+   "repo": "TheLastHand",
+   "issue": "1",
+   "num": 78,
+   "url": "https://github.com/opencodeiiita/TheLastHand/pull/78",
+   "worth": 10,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "10 pts awarded"
+   ],
+   "earned": 10
+  },
+  {
+   "repo": "PuppetMon",
+   "issue": "1",
+   "num": 73,
+   "url": "https://github.com/opencodeiiita/PuppetMon/pull/73",
+   "worth": 10,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "10 pts awarded"
+   ],
+   "earned": 10
+  },
+  {
+   "repo": "DisasterLens",
+   "issue": "1",
+   "num": 66,
+   "url": "https://github.com/opencodeiiita/DisasterLens/pull/66",
+   "worth": 10,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "10 pts awarded"
+   ],
+   "earned": 10
+  },
+  {
+   "repo": "PuppetMon",
+   "issue": "17",
+   "num": 74,
+   "url": "https://github.com/opencodeiiita/PuppetMon/pull/74",
+   "worth": 30,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "30 pts awarded"
+   ],
+   "earned": 30
+  },
+  {
+   "repo": "GeekTalk",
+   "issue": "1",
+   "num": 38,
+   "url": "https://github.com/opencodeiiita/GeekTalk/pull/38",
+   "worth": 10,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "10 pts awarded"
+   ],
+   "earned": 10
+  },
+  {
+   "repo": "campusafterdark",
+   "issue": "1",
+   "num": 74,
+   "url": "https://github.com/opencodeiiita/campusafterdark/pull/74",
+   "worth": 20,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "20 pts awarded"
+   ],
+   "earned": 20
+  },
+  {
+   "repo": "campusafterdark",
+   "issue": "2",
+   "num": 75,
+   "url": "https://github.com/opencodeiiita/campusafterdark/pull/75",
+   "worth": 20,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "20 pts awarded"
+   ],
+   "earned": 20
+  },
+  {
+   "repo": "lumen-browser",
+   "issue": "1",
+   "num": 46,
+   "url": "https://github.com/opencodeiiita/lumen-browser/pull/46",
+   "worth": 10,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "10 pts awarded"
+   ],
+   "earned": 10
+  },
+  {
+   "repo": "BloomPath",
+   "issue": "1",
+   "num": 28,
+   "url": "https://github.com/opencodeiiita/BloomPath/pull/28",
+   "worth": 10,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "10 pts awarded"
+   ],
+   "earned": 10
+  },
+  {
+   "repo": "RAGUnderPressure",
+   "issue": "1",
+   "num": 76,
+   "url": "https://github.com/opencodeiiita/RAGUnderPressure/pull/76",
+   "worth": 10,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "10 pts awarded"
+   ],
+   "earned": 10
+  },
+  {
+   "repo": "Subsentry",
+   "issue": "402",
+   "num": 422,
+   "url": "https://github.com/opencodeiiita/Subsentry/pull/422",
+   "worth": 20,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "20 pts awarded"
+   ],
+   "earned": 20
+  },
+  {
+   "repo": "Subsentry",
+   "issue": "401",
+   "num": 423,
+   "url": "https://github.com/opencodeiiita/Subsentry/pull/423",
+   "worth": 40,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "40 pts awarded"
+   ],
+   "earned": 40
+  },
+  {
+   "repo": "Subsentry",
+   "issue": "323",
+   "num": 424,
+   "url": "https://github.com/opencodeiiita/Subsentry/pull/424",
+   "worth": 10,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "bad",
+    "Closed, no points"
+   ],
+   "earned": 0
+  },
+  {
+   "repo": "campusafterdark",
+   "issue": "36",
+   "num": 76,
+   "url": "https://github.com/opencodeiiita/campusafterdark/pull/76",
+   "worth": 40,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "40 pts awarded"
+   ],
+   "earned": 40
+  },
+  {
+   "repo": "PuppetMon",
+   "issue": "54",
+   "num": 75,
+   "url": "https://github.com/opencodeiiita/PuppetMon/pull/75",
+   "worth": 30,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "30 pts awarded"
+   ],
+   "earned": 30
+  },
+  {
+   "repo": "CampusQuest",
+   "issue": "116",
+   "num": 131,
+   "url": "https://github.com/opencodeiiita/CampusQuest/pull/131",
+   "worth": 20,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "bad",
+    "Closed, no points"
+   ],
+   "earned": 0
+  },
+  {
+   "repo": "Subsentry",
+   "issue": "450",
+   "num": 470,
+   "url": "https://github.com/opencodeiiita/Subsentry/pull/470",
+   "worth": 20,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "20 pts awarded"
+   ],
+   "earned": 20
+  },
+  {
+   "repo": "Subsentry",
+   "issue": "451",
+   "num": 471,
+   "url": "https://github.com/opencodeiiita/Subsentry/pull/471",
+   "worth": 20,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "20 pts awarded"
+   ],
+   "earned": 20
+  },
+  {
+   "repo": "Subsentry",
+   "issue": "291",
+   "num": 472,
+   "url": "https://github.com/opencodeiiita/Subsentry/pull/472",
+   "worth": 10,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "10 pts awarded"
+   ],
+   "earned": 10
+  },
+  {
+   "repo": "CampusQuest",
+   "issue": "138",
+   "num": 150,
+   "url": "https://github.com/opencodeiiita/CampusQuest/pull/150",
+   "worth": 20,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "20 pts awarded"
+   ],
+   "earned": 20
+  },
+  {
+   "repo": "CampusQuest",
+   "issue": "139",
+   "num": 151,
+   "url": "https://github.com/opencodeiiita/CampusQuest/pull/151",
+   "worth": 20,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "20 pts awarded"
+   ],
+   "earned": 20
+  },
+  {
+   "repo": "Subsentry",
+   "issue": "528",
+   "num": 535,
+   "url": "https://github.com/opencodeiiita/Subsentry/pull/535",
+   "worth": 20,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "20 pts awarded"
+   ],
+   "earned": 20
+  },
+  {
+   "repo": "Subsentry",
+   "issue": "529",
+   "num": 536,
+   "url": "https://github.com/opencodeiiita/Subsentry/pull/536",
+   "worth": 30,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "30 pts awarded"
+   ],
+   "earned": 30
+  },
+  {
+   "repo": "Abekus.ai-Mastery",
+   "issue": "31",
+   "num": 132,
+   "url": "https://github.com/opencodeiiita/Abekus.ai-Mastery/pull/132",
+   "worth": 20,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "20 pts awarded"
+   ],
+   "earned": 20
+  },
+  {
+   "repo": "Abekus.ai-Mastery",
+   "issue": "31",
+   "num": 133,
+   "url": "https://github.com/opencodeiiita/Abekus.ai-Mastery/pull/133",
+   "worth": 20,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "20 pts awarded"
+   ],
+   "earned": 20
+  },
+  {
+   "repo": "Abekus.ai-Mastery",
+   "issue": "31",
+   "num": 134,
+   "url": "https://github.com/opencodeiiita/Abekus.ai-Mastery/pull/134",
+   "worth": 20,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "20 pts awarded"
+   ],
+   "earned": 20
+  },
+  {
+   "repo": "Abekus.ai-Mastery",
+   "issue": "32",
+   "num": 135,
+   "url": "https://github.com/opencodeiiita/Abekus.ai-Mastery/pull/135",
+   "worth": 20,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "20 pts awarded"
+   ],
+   "earned": 20
+  },
+  {
+   "repo": "Abekus.ai-Mastery",
+   "issue": "32",
+   "num": 136,
+   "url": "https://github.com/opencodeiiita/Abekus.ai-Mastery/pull/136",
+   "worth": 20,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "20 pts awarded"
+   ],
+   "earned": 20
+  },
+  {
+   "repo": "Abekus.ai-Mastery",
+   "issue": "32",
+   "num": 137,
+   "url": "https://github.com/opencodeiiita/Abekus.ai-Mastery/pull/137",
+   "worth": 20,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "20 pts awarded"
+   ],
+   "earned": 20
+  },
+  {
+   "repo": "Abekus.ai-Mastery",
+   "issue": "33",
+   "num": 138,
+   "url": "https://github.com/opencodeiiita/Abekus.ai-Mastery/pull/138",
+   "worth": 30,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "30 pts awarded"
+   ],
+   "earned": 30
+  },
+  {
+   "repo": "Abekus.ai-Mastery",
+   "issue": "33",
+   "num": 139,
+   "url": "https://github.com/opencodeiiita/Abekus.ai-Mastery/pull/139",
+   "worth": 30,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "30 pts awarded"
+   ],
+   "earned": 30
+  },
+  {
+   "repo": "Abekus.ai-Mastery",
+   "issue": "33",
+   "num": 140,
+   "url": "https://github.com/opencodeiiita/Abekus.ai-Mastery/pull/140",
+   "worth": 30,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "30 pts awarded"
+   ],
+   "earned": 30
+  },
+  {
+   "repo": "Abekus.ai-Mastery",
+   "issue": "34",
+   "num": 141,
+   "url": "https://github.com/opencodeiiita/Abekus.ai-Mastery/pull/141",
+   "worth": 30,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "30 pts awarded"
+   ],
+   "earned": 30
+  },
+  {
+   "repo": "Abekus.ai-Mastery",
+   "issue": "34",
+   "num": 142,
+   "url": "https://github.com/opencodeiiita/Abekus.ai-Mastery/pull/142",
+   "worth": 30,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "30 pts awarded"
+   ],
+   "earned": 30
+  },
+  {
+   "repo": "Abekus.ai-Mastery",
+   "issue": "34",
+   "num": 143,
+   "url": "https://github.com/opencodeiiita/Abekus.ai-Mastery/pull/143",
+   "worth": 30,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "30 pts awarded"
+   ],
+   "earned": 30
+  },
+  {
+   "repo": "Subsentry",
+   "issue": "542",
+   "num": 543,
+   "url": "https://github.com/opencodeiiita/Subsentry/pull/543",
+   "worth": 20,
+   "check": [
+    "ok",
+    "Passed"
+   ],
+   "pts": [
+    "ok",
+    "20 pts awarded"
+   ],
+   "earned": 20
+  }
+ ]
+}
